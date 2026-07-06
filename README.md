@@ -37,6 +37,16 @@ Telegram交流反馈群组：https://t.me/eooceu
 | NEZHA_SERVER | 否 | - | 哪吒面板域名 |
 | NEZHA_PORT | 否 | - | 哪吒端口 |
 | NEZHA_KEY | 否 | - | 哪吒密钥 |
+| KOMARI_ENDPOINT | No | - | Komari server URL, for example https://komari.example.com |
+| KOMARI_TOKEN | No | - | Komari client token |
+| KOMARI_AUTO_DISCOVERY | No | - | Komari auto-discovery key |
+| KOMARI_INTERVAL | No | 1.0 | Komari report interval in seconds |
+| KOMARI_DISABLE_WEB_SSH | No | true | Disable Komari Web SSH/remote control unless set to false |
+| KOMARI_EXTRA_ARGS | No | - | Extra raw arguments passed to komari-agent |
+| KOMARI_AGENT_VERSION | No | latest | Komari Agent release tag, for example 1.2.13 |
+| VLESS_API_TOKEN | No | - | Token for enabling the VLESS user management API |
+| VLESS_API_PATH | No | /api/vless | VLESS user management API path |
+| VLESS_USERS_FILE | No | ${FILE_PATH}/vless-users.json | Persistent API-managed VLESS user store |
 | ARGO_DOMAIN | 否 | - | Argo固定隧道域名 |
 | ARGO_AUTH | 否 | - | Argo固定隧道密钥 |
 | CFIP | 否 | www.visa.com.tw | 节点优选域名或IP |
@@ -94,6 +104,26 @@ export PORT=3000
 export UUID="your-uuid-here"
 export NEZHA_SERVER="nz.your-domain.com:8008"
 export NEZHA_KEY="your-nezha-key"
+
+# Komari example. KOMARI_* takes priority when complete; otherwise Nezha remains available.
+export KOMARI_ENDPOINT="https://komari.example.com"
+export KOMARI_TOKEN="your-komari-client-token"
+# Or use auto-discovery instead of token:
+# export KOMARI_AUTO_DISCOVERY="your-komari-auto-discovery-key"
+
+# VLESS user management API. It only manages VLESS inbounds, not VMess or Trojan.
+export VLESS_API_TOKEN="your-vless-api-token"
+# Optional:
+# export VLESS_API_PATH="/api/vless"
+# export VLESS_USERS_FILE=".tmp/vless-users.json"
+
+# Examples:
+# /api/vless?token=your-vless-api-token&action=status
+# /api/vless?token=your-vless-api-token&action=add&user=user1
+# /api/vless?token=your-vless-api-token&action=disable&user=user1
+# /api/vless?token=your-vless-api-token&action=enable&user=user1
+# /api/vless?token=your-vless-api-token&action=set_expire&user=user1&days=+30
+# /api/vless?token=your-vless-api-token&action=delete&user=user1
 ```
 
 ## 📦 作为npm模块使用
